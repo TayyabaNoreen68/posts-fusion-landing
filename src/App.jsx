@@ -7,8 +7,8 @@ export default function App() {
 
   const faqs = [
     {
-      q: "How does the AI learn from my specific industry voice?",
-      a: "Posts Fusion scans your entire LinkedIn profile, past posts, and selected persona settings during onboarding. It builds a custom LLM context window specifically for you, ensuring the tone matches your professional brand perfectly.",
+      q: "What is Posts Fusion?",
+      a: "Posts Fusion is an AI-powered digital growth platform designed to connect research, content creation, distribution, digital authority and engagement workflows in one workspace.",
     },
     {
       q: "Do I need a premium LinkedIn account for this to work?",
@@ -28,10 +28,40 @@ export default function App() {
     },
   ];
 
+  const reviews = [
+    {
+      initials: "MT",
+      name: "Marcus T.",
+      role: "B2B Consultant, London",
+      quote:
+        "I used to spend my entire Sunday planning the week's posts. Now Posts Fusion does it in 4 minutes. And my booking rate tripled in the first month.",
+    },
+    {
+      initials: "PS",
+      name: "Priya S.",
+      role: "SaaS Founder, Singapore",
+      quote:
+        "The Visual Intelligence Graph is unlike anything I've seen. I can literally see which prospects to target before I even hit publish. It changed how I think about LinkedIn entirely.",
+    },
+    {
+      initials: "DR",
+      name: "Daniel R.",
+      role: "Agency Director, Dubai",
+      quote:
+        "We went from 0 to 12 qualified appointments per week using the campaign flows. The ROI on this platform is insane — especially compared to what we were paying for ads.",
+    },
+  ];
+
   const isDark = theme === "dark";
+
+  const scrollToTop = (e) => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   return (
     <div
+      id="top"
       className={
         isDark
           ? "min-h-screen bg-slate-950 text-slate-100"
@@ -102,9 +132,11 @@ export default function App() {
             ⚡ B2B CLIENT ACQUISITION ENGINE
           </span>
 
-          <h1 className="mx-auto mt-5 max-w-3xl text-4xl font-extrabold tracking-tight text-slate-950 sm:text-5xl">
-            Turn Your LinkedIn into A{" "}
-            <span className="text-amber-400">Revenue Machine</span>
+          <h1 className="mx-auto mt-5 max-w-4xl text-4xl font-black uppercase tracking-tight text-slate-950 sm:text-5xl">
+            STOP MANAGING MARKETING TOOL{" "}
+            <span className="block text-amber-400">
+              START BUILDING DIGITAL Revenue Machine
+            </span>
           </h1>
 
           <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-slate-600">
@@ -157,7 +189,7 @@ export default function App() {
               onClick={() => setAuthModalOpen(true)}
               className="rounded-full bg-amber-400 px-8 py-3 text-xs font-bold text-slate-950 shadow-sm hover:bg-amber-500"
             >
-              Start Free — 7 Days
+              Start Free — 14 Days
             </button>
             <p className="mt-2.5 text-[11px] text-slate-500">
               ✓ No credit card required &nbsp;•&nbsp; ✓ Cancel anytime &nbsp;•&nbsp; ✓ 60s setup
@@ -186,8 +218,7 @@ export default function App() {
             </div>
           </div>
         </section>
-
-        {/* Trust Strip */}
+  {/* Trust Strip */}
         <section className="border-y border-slate-100 bg-white py-8 text-center">
           <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-400">
             TRUSTED ENGINEERING FOR AMBITIOUS TEAMS
@@ -233,14 +264,13 @@ export default function App() {
             </div>
           </div>
         </section>
-
         {/* Old Way vs Posts Fusion Way */}
         <section id="about" className="bg-white px-4 py-16">
           <div className="mx-auto max-w-5xl">
             <div className="text-center">
               <h2 className="text-3xl font-extrabold tracking-tight text-slate-950">
-                Freelancer Struggling to turn{" "}
-                <span className="text-amber-500">Cold Leads into Clients?</span>
+                Your digital growth is scattered. Your opportunities shouldn&apos;t be.{" "}
+                <span className="block text-amber-500">Cold Leads into Clients?</span>
               </h2>
               <p className="mx-auto mt-3 max-w-xl text-sm text-slate-500">
                 You&apos;re spending hours writing posts, engaging in comments, and sending DMs, but your calendar remains empty. The old way of social selling is broken.
@@ -518,7 +548,7 @@ export default function App() {
               <div className="rounded-2xl border border-slate-200 bg-white p-6">
                 <h3 className="text-sm font-bold text-slate-950">Starter</h3>
                 <p className="mt-2 text-3xl font-extrabold text-slate-950">
-                  $49 <span className="text-xs font-normal text-slate-400">/mo</span>
+                  $10 <span className="text-xs font-normal text-slate-400">/mo</span>
                 </p>
                 <ul className="mt-5 space-y-2.5 text-xs text-slate-600">
                   <li>✓ 50 posts / month</li>
@@ -546,7 +576,7 @@ export default function App() {
                   </span>
                 </div>
                 <p className="mt-2 text-3xl font-extrabold text-slate-950">
-                  $149 <span className="text-xs font-normal text-slate-400">/mo</span>
+                  $50 <span className="text-xs font-normal text-slate-400">/mo</span>
                 </p>
                 <ul className="mt-5 space-y-2.5 text-xs text-slate-700">
                   <li>✓ 250 posts / month</li>
@@ -568,7 +598,7 @@ export default function App() {
               <div className="rounded-2xl border border-slate-200 bg-white p-6">
                 <h3 className="text-sm font-bold text-slate-950">Agency</h3>
                 <p className="mt-2 text-3xl font-extrabold text-slate-950">
-                  $499 <span className="text-xs font-normal text-slate-400">/mo</span>
+                  $99 <span className="text-xs font-normal text-slate-400">/mo</span>
                 </p>
                 <ul className="mt-5 space-y-2.5 text-xs text-slate-600">
                   <li>✓ Unlimited posts</li>
@@ -589,39 +619,38 @@ export default function App() {
           </div>
         </section>
 
-        {/* Testimonials */}
+        {/* Reviews */}
         <section className="border-t border-slate-100 bg-white px-4 py-16">
-          <div className="mx-auto max-w-5xl">
-            <div className="text-center">
-              <span className="inline-block rounded-full border border-amber-200 bg-amber-50 px-3 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-700">
-                ★ REVIEWS
-              </span>
-              <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-slate-950">
-                What Revenue Operators Are Saying
-              </h2>
-              <p className="mt-2 text-xs text-slate-500">
-                Discover how consultants, founders, and agency owners turn daily LinkedIn activity into high-value B2B client contracts.
-              </p>
-            </div>
+          <div className="mx-auto max-w-5xl text-center">
+            <span className="inline-flex items-center rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-amber-800">
+              ★ REVIEWS
+            </span>
+            <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-slate-950">
+              What Revenue Operators Are Saying
+            </h2>
+            <p className="mx-auto mt-2 max-w-xl text-xs text-slate-500">
+              Discover how consultants, founders, and agency owners turn daily LinkedIn activity into high-value B2B client contracts.
+            </p>
 
-            <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
-              {[
-                ["MT", "Marcus T.", "B2B Consultant, London", "I used to spend my entire Sunday planning the week's posts. Now Posts Fusion does it in 4 minutes. And my booking rate tripled in the first month."],
-                ["PS", "Priya S.", "SaaS Founder, Singapore", "The Visual Intelligence Graph is unlike anything I've seen. I can literally see which prospects to target before I even hit publish. It changed how I think about LinkedIn entirely."],
-                ["DR", "Daniel R.", "Agency Director, Dubai", "We went from 0 to 12 qualified appointments per week using the campaign flows. The ROI on this platform is insane — especially compared to what we were paying for ads."],
-              ].map(([initials, name, role, quote]) => (
-                <div key={name} className="flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-6">
+            <div className="mt-10 grid grid-cols-1 gap-5 text-left md:grid-cols-3">
+              {reviews.map((review) => (
+                <div
+                  key={review.name}
+                  className="flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-6 shadow-2xs"
+                >
                   <div>
-                    <p className="text-xs text-amber-400">★★★★★</p>
-                    <p className="mt-3 text-xs leading-relaxed text-slate-600">&ldquo;{quote}&rdquo;</p>
+                    <p className="text-xs tracking-wider text-amber-400">★★★★★</p>
+                    <p className="mt-3 text-xs leading-relaxed text-slate-600">
+                      &ldquo;{review.quote}&rdquo;
+                    </p>
                   </div>
                   <div className="mt-6 flex items-center gap-3 border-t border-slate-100 pt-4">
-                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-amber-100 text-[10px] font-bold text-amber-900">
-                      {initials}
+                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-amber-100 text-[11px] font-bold text-amber-900">
+                      {review.initials}
                     </span>
-                    <div>
-                      <p className="text-xs font-bold text-slate-950">{name}</p>
-                      <p className="text-[10px] text-slate-400">{role}</p>
+                    <div className="leading-tight">
+                      <p className="text-xs font-bold text-slate-950">{review.name}</p>
+                      <p className="text-[10px] text-slate-400">{review.role}</p>
                     </div>
                   </div>
                 </div>
@@ -631,7 +660,7 @@ export default function App() {
         </section>
 
         {/* FAQ */}
-        <section className="border-t border-slate-100 bg-[#fffdf7] px-4 py-16">
+        <section id="faq" className="border-t border-slate-100 bg-[#fffdf7] px-4 py-16">
           <div className="mx-auto max-w-3xl">
             <div className="text-center">
               <h2 className="text-3xl font-extrabold tracking-tight text-slate-950">
@@ -648,22 +677,22 @@ export default function App() {
                 return (
                   <div
                     key={item.q}
-                    className={`rounded-xl border bg-white ${
-                      isOpen ? "border-amber-300" : "border-slate-200/90"
+                    className={`rounded-xl border bg-white transition ${
+                      isOpen ? "border-amber-400 shadow-2xs" : "border-slate-200"
                     }`}
                   >
                     <button
                       type="button"
                       onClick={() => setOpenFaq(isOpen ? -1 : idx)}
-                      className="flex w-full items-center justify-between px-5 py-4 text-left text-xs font-bold text-slate-950"
+                      className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-xs font-bold text-slate-950"
                     >
                       <span>{item.q}</span>
-                      <span className="ml-4 text-amber-500">{isOpen ? "⌃" : "⌄"}</span>
+                      <span className="text-amber-500">{isOpen ? "⌃" : "⌄"}</span>
                     </button>
                     {isOpen && (
-                      <p className="px-5 pb-4 text-xs leading-relaxed text-slate-500">
+                      <div className="border-t border-amber-100 px-5 pb-4 pt-3 text-xs leading-relaxed text-slate-600">
                         {item.a}
-                      </p>
+                      </div>
                     )}
                   </div>
                 );
@@ -675,131 +704,150 @@ export default function App() {
 
       {/* Footer */}
       <footer id="contact" className="border-t border-slate-200/80 bg-white">
-        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 py-12 text-xs sm:grid-cols-2 md:grid-cols-5">
-          <div>
-            <p className="font-extrabold text-slate-950">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 py-12 text-xs md:grid-cols-12">
+          <div className="md:col-span-4">
+            <div className="text-sm font-extrabold tracking-tight text-slate-950">
               POSTS <span className="text-amber-500">FUSION</span>
-            </p>
-            <p className="text-[9px] tracking-[0.18em] text-slate-400">
+            </div>
+            <p className="text-[9px] tracking-[0.2em] text-slate-400">
               STRATEGY · GROWTH · RESULTS
+            </p>
+            <p className="mt-3 max-w-xs leading-relaxed text-slate-500">
+              AI-powered B2B client acquisition &amp; content intelligence engine engineered for founders, consultants, and agencies.
             </p>
           </div>
 
-          <div>
+          <div className="md:col-span-2">
             <p className="text-[10px] font-bold uppercase tracking-wider text-slate-950">
               PRODUCT
             </p>
             <ul className="mt-3 space-y-2 text-slate-500">
-              <li><a href="#home" className="hover:text-amber-600">How it works</a></li>
-              <li><a href="#features" className="hover:text-amber-600">Features</a></li>
-              <li><a href="#pricing" className="hover:text-amber-600">Pricing</a></li>
-              <li><a href="#contact" className="hover:text-amber-600">FAQs</a></li>
+              <li><a href="#home" className="hover:text-amber-500">How it works</a></li>
+              <li><a href="#features" className="hover:text-amber-500">Features</a></li>
+              <li><a href="#about" className="hover:text-amber-500">Prospects</a></li>
+              <li><a href="#pricing" className="hover:text-amber-500">Affiliate Page</a></li>
+              <li><a href="#pricing" className="hover:text-amber-500">Pricing</a></li>
+              <li><a href="#faq" className="hover:text-amber-500">FAQs</a></li>
+              <li><a href="#top" onClick={scrollToTop} className="hover:text-amber-500">Blog</a></li>
             </ul>
           </div>
 
-          <div>
+          <div className="md:col-span-2">
             <p className="text-[10px] font-bold uppercase tracking-wider text-slate-950">
               CONTACT US
             </p>
-            <ul className="mt-3 space-y-2 text-slate-500">
-              <li><a href="mailto:info@postsfusion.com" className="hover:text-amber-600">Our email</a></li>
-              <li>+923249502362</li>
-              <li>Accelerated Punjab</li>
-            </ul>
+            <div className="mt-3 space-y-2.5 text-slate-600">
+              <div>
+                <p className="text-[10px] text-slate-400">Our Email</p>
+                <a href="mailto:info@postsfusion.com" className="hover:text-amber-500">
+                  info@postsfusion.com
+                </a>
+              </div>
+              <div>
+                <p className="text-[10px] text-slate-400">Our Phone</p>
+                <a href="tel:+923249502362" className="hover:text-amber-500">
+                  +923249502362
+                </a>
+              </div>
+              <div>
+                <p className="text-[10px] text-slate-400">Address</p>
+                <p>Accelerated Punjab</p>
+              </div>
+            </div>
           </div>
 
-          <div>
+          <div className="md:col-span-2">
             <p className="text-[10px] font-bold uppercase tracking-wider text-slate-950">
               LEGAL
             </p>
-            <ul className="mt-3 space-y-2 text-slate-500">
-              <li><a href="#contact" className="hover:text-amber-600">Terms of Service</a></li>
-              <li><a href="#contact" className="hover:text-amber-600">Privacy Policy</a></li>
-              <li><a href="#contact" className="hover:text-amber-600">Refund Policy</a></li>
+            <ul className="mt-3 space-y-2 whitespace-nowrap text-slate-500">
+              <li><a href="#top" className="hover:text-amber-500">Terms of Service</a></li>
+              <li><a href="#top" className="hover:text-amber-500">Privacy Policy</a></li>
+              <li><a href="#top" className="hover:text-amber-500">Refund Policy</a></li>
             </ul>
           </div>
 
-          <div>
+          <div className="md:col-span-2">
             <p className="text-[10px] font-bold uppercase tracking-wider text-slate-950">
               FOLLOW
             </p>
-            <div className="mt-3 flex items-center gap-2.5">
+            <div className="mt-3 flex items-center gap-2">
+              {/* Instagram */}
               <a
-                href="https://instagram.com"
-                target="_blank"
-                rel="noreferrer"
+                href="#top"
                 aria-label="Instagram"
-                className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 text-slate-600 transition hover:border-amber-300 hover:text-slate-950"
+                className="flex h-8 w-8 items-center justify-center rounded-md border border-slate-200 text-slate-600 hover:border-amber-400 hover:text-amber-500"
               >
-                <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-                  <rect x="3" y="3" width="18" height="18" rx="5" />
+                <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
                   <circle cx="12" cy="12" r="4" />
-                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                  <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" />
                 </svg>
               </a>
+              {/* LinkedIn */}
               <a
-                href="https://linkedin.com"
-                target="_blank"
-                rel="noreferrer"
+                href="#top"
                 aria-label="LinkedIn"
-                className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 text-slate-600 transition hover:border-amber-300 hover:text-slate-950"
+                className="flex h-8 w-8 items-center justify-center rounded-md border border-slate-200 text-slate-600 hover:border-amber-400 hover:text-amber-500"
               >
                 <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5A1.97 1.97 0 1 0 5.27 7.44 1.97 1.97 0 0 0 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.2 16.16 8.2C14.37 8.2 13.48 9.18 13.03 9.93V8.5H9.66C9.71 9.48 9.66 19.5 9.66 19.5H13.03V13.36C13.03 13.02 13.06 12.69 13.16 12.45C13.43 11.78 14.04 11.09 15.08 11.09C16.42 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z" />
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
                 </svg>
               </a>
+              {/* X */}
               <a
-                href="https://x.com"
-                target="_blank"
-                rel="noreferrer"
+                href="#top"
                 aria-label="X"
-                className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 text-slate-600 transition hover:border-amber-300 hover:text-slate-950"
+                className="flex h-8 w-8 items-center justify-center rounded-md border border-slate-200 text-slate-600 hover:border-amber-400 hover:text-amber-500"
               >
                 <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
                 </svg>
               </a>
             </div>
-            <p className="mt-3 max-w-[190px] leading-relaxed text-slate-400">
+            <p className="mt-2.5 text-[11px] leading-relaxed text-slate-400">
               Join our growing community of B2B networkers.
             </p>
           </div>
         </div>
+
+        <div className="mx-auto max-w-6xl border-t border-slate-200/80 px-4 py-4">
+          <div className="flex items-center justify-between text-[11px] text-slate-400">
+            <p>© 2026 Posts Fusion. All rights reserved.</p>
+            <button
+              type="button"
+              onClick={scrollToTop}
+              className="font-medium text-slate-600 hover:text-amber-500"
+            >
+              Back to top ↑
+            </button>
+          </div>
+        </div>
       </footer>
 
-      {/* Get started for free modal */}
+      {/* Auth Modal */}
       {authModalOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 sm:items-center"
-          onClick={() => setAuthModalOpen(false)}
-        >
-          <div
-            className="w-full max-w-md rounded-t-2xl bg-white p-6 text-center text-slate-900 shadow-xl sm:rounded-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="mx-auto mb-4 h-1.5 w-12 rounded-full bg-slate-300 sm:hidden" />
-            <h3 className="text-xl font-bold">Get started for free</h3>
-            <div className="mt-5 space-y-3">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4">
+          <div className="w-full max-w-sm rounded-2xl bg-white p-6 text-slate-900 shadow-xl">
+            <div className="flex items-center justify-between">
+              <h3 className="text-sm font-bold">Start Free — 14 Days</h3>
               <button
                 type="button"
-                className="w-full rounded-lg bg-sky-500 py-3 text-sm font-semibold text-white hover:bg-sky-600"
+                onClick={() => setAuthModalOpen(false)}
+                className="text-xs text-slate-400 hover:text-slate-700"
               >
-                Continue with email
-              </button>
-              <button
-                type="button"
-                className="w-full rounded-lg border border-slate-300 bg-white py-3 text-sm font-semibold text-slate-800 hover:bg-slate-50"
-              >
-                <span className="mr-2 font-bold text-rose-500">G</span>
-                Continue with Google
+                ✕
               </button>
             </div>
+            <p className="mt-2 text-xs text-slate-500">
+              No credit card required. Connect your account and launch your first workflow.
+            </p>
             <button
               type="button"
               onClick={() => setAuthModalOpen(false)}
-              className="mt-4 text-xs text-slate-500 hover:underline"
+              className="mt-5 w-full rounded-lg bg-amber-400 py-2.5 text-xs font-bold text-slate-950 hover:bg-amber-500"
             >
-              Close
+              Continue
             </button>
           </div>
         </div>
